@@ -1,0 +1,46 @@
+<div class="wrap">
+<section class="hero" id="about" aria-labelledby="headline">
+  <div class="hero-copy"><div class="eyebrow"><i></i> АВТОРСКИЙ ЖУРНАЛ РОМАНА</div>
+    <h1 id="headline">Полевой<br>журнал <em>ИБ.</em></h1>
+    <p>Я Роман, студент ИТ. Здесь я разбираю сети, операционные системы и веб. Для каждой темы подбираю задачу, на которой можно проверить себя.</p>
+    <a class="button dark" href="#atlas">Открыть атлас <span aria-hidden="true">↘</span></a>
+  </div>
+  <figure class="cover"><div class="cover-head"><span>FIG. 01</span><span>МОДЕЛЬ TCP/IP</span></div>
+    <img src="/art/stack.webp" alt="Четыре слоя стека TCP/IP. Сверху вниз — HTTP, TCP, IP и Ethernet." width="1040" height="610" fetchpriority="high">
+    <figcaption><span><b class="live-dot"></b> Стек протоколов</span><span>NET / 001</span></figcaption>
+  </figure>
+</section>
+<section id="atlas" class="chapter" aria-labelledby="atlas-title">
+  <header class="section-head"><div><div class="eyebrow">ГАЛЕРЕЯ</div><h2 id="atlas-title">Атлас практики<span class="red">.</span></h2></div><span class="count">Схем в атласе · {{count}}</span></header>
+  <div id="gallery" data-items="{{galleryJSON}}" data-index="{{index}}">
+    {{#selected}}<div class="plate"><div class="plate-img"><img src="{{image}}" alt="{{alt}}" width="920" height="430"></div>
+    <div class="plate-copy"><span class="eyebrow">{{tag}} / {{number}}</span><h3>{{title}}</h3><p>{{description}}</p><p><strong>Задача.</strong> {{task}}</p><a href="{{link}}">{{resource}} ↗</a></div></div>{{/selected}}
+    <nav class="plate-index" aria-label="Выбор схемы">{{#gallery}}<a href="/?plate={{number}}#atlas">{{number}} · {{title}}</a>{{/gallery}}</nav>
+  </div>
+</section>
+<section class="chapter route" aria-labelledby="route-title">
+  <div>
+    <div class="eyebrow">ПРАКТИКА</div>
+    <h2 id="route-title">Путь сообщения<span class="red">.</span></h2>
+    <p>Что происходит, когда ты нажимаешь «Отправить»? Проследи путь сообщения от браузера до редакции.</p>
+  </div>
+  <dl>
+    <div class="current"><dt>Браузер</dt><dd><a href="/?plate=03#atlas">Открой схему запроса →</a></dd></div>
+    <div><dt>Сервер</dt><dd>Проверяет источник запроса, формат полей и длину текста.</dd></div>
+    <div><dt>База данных</dt><dd>Сохраняет сообщение и время отправки. Прочитать запись можно в редакции после входа.</dd></div>
+    <div><dt>Ответ</dt><dd>Сервер возвращает код 303. Браузер открывает главную страницу с подтверждением отправки.</dd></div>
+  </dl>
+</section>
+<section id="news" class="chapter" aria-labelledby="news-title"><header class="section-head"><div><div class="eyebrow">ХРОНИКА</div><h2 id="news-title">Новости журнала<span class="red">.</span></h2></div></header>
+  <div class="news-list">{{#news}}<article class="news-row"><time datetime="{{date}}">{{dateLabel}}</time><div><h3>{{title}}</h3><p>{{body}}</p></div></article>{{/news}}</div>
+</section>
+<section class="reference" aria-labelledby="ref-title"><div><div class="eyebrow">ИСТОЧНИК / GITHUB</div><h3 id="ref-title">OWASP · Контроль доступа</h3><p>Памятка по проверке прав в веб-приложениях. Сверь редакцию файла на GitHub с той, которая вошла в журнал.</p><a href="https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Authorization_Cheat_Sheet.md">Открыть памятку ↗</a></div>
+<div><p>В журнале от {{checkedLabel}} · <a href="{{reference.permalink}}" aria-label="Данные сохранённой редакции">{{shortRevision}}</a></p><div id="github" data-revision="{{reference.revision}}"></div></div></section>
+<section id="contact" class="chapter contact" aria-labelledby="contact-title"><div><div class="eyebrow">ОБРАТНАЯ СВЯЗЬ</div><h2 id="contact-title">Написать<br>автору<span class="red">.</span></h2><p>Заметил ошибку в схеме или хочешь предложить задачу? Сообщение попадёт в журнал автора.</p></div>
+<form method="post" action="/feedback#contact">
+  {{#sent}}<p class="notice" role="status">Сообщение получено. Спасибо за обратную связь!</p>{{/sent}}
+  {{#error}}<p class="notice error" role="alert">{{error}}</p>{{/error}}
+  <div class="form-pair"><label>Имя<input name="name" autocomplete="name" maxlength="60" required value="{{name}}"></label><label>Почта <small>по желанию</small><input name="email" type="email" autocomplete="email" maxlength="150" value="{{email}}"></label></div>
+  <label>Сообщение<textarea name="body" rows="4" minlength="3" maxlength="1500" required>{{body}}</textarea></label>
+  <button class="button dark">Отправить сообщение <span aria-hidden="true">↗</span></button>
+</form></section></div><script type="module" src="/app.js"></script>

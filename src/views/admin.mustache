@@ -1,0 +1,12 @@
+<div class="wrap admin-page"><div class="eyebrow">FIELDNOTES / РЕДАКЦИЯ</div>
+<div class="section-head"><h1>Редакция<span class="red">.</span></h1><form method="post" action="/admin/logout"><button class="quiet">Выйти ↗</button></form></div>
+{{#notice}}<p role="status" class="notice">{{notice}}</p>{{/notice}}{{#error}}<p role="alert" class="notice error">{{error}}</p>{{/error}}
+<div class="admin-grid"><section><h2>{{formTitle}}</h2><form method="post" action="/admin/news"><input type="hidden" name="id" value="{{article.id}}">
+<label>Заголовок<input name="title" maxlength="100" required value="{{article.title}}"></label>
+<label>Дата публикации<input name="date" type="date" required value="{{article.date}}"></label>
+<label>Текст новости<textarea name="body" rows="5" maxlength="1500" required>{{article.body}}</textarea></label>
+<button class="button dark">Сохранить новость ↗</button>{{#editing}} <a href="/admin">Отменить</a>{{/editing}}</form></section>
+<section><h2>Все новости</h2>{{#news}}<div class="edit-row"><span>{{title}}</span><a href="/admin?edit={{id}}" aria-label="Изменить: {{title}}">Изменить</a></div>{{/news}}</section></div>
+<section class="chapter" id="inbox"><h2>Входящие</h2>{{^messages}}<p>Сообщений пока нет.</p>{{/messages}}
+{{#messages}}<article class="message"><div class="eyebrow">{{dateLabel}} · {{state}}</div><h3>{{name}}</h3>{{#email}}<p>{{email}}</p>{{/email}}<p class="message-body">{{body}}</p>
+{{^is_read}}<form method="post" action="/admin/read"><input type="hidden" name="id" value="{{id}}"><button class="quiet">Отметить прочитанным</button></form>{{/is_read}}</article>{{/messages}}</section></div>
